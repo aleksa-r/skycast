@@ -1,0 +1,6 @@
+# Runtime + web app (training additionally needs: torch, onnx, scikit-learn, pyarrow, pillow)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+onnxruntime>=1.17
+streamlit>=1.40

@@ -1,0 +1,7 @@
+method,RMSE all days,MAE all days,skill all days,RMSE sunny days,MAE sunny days,skill sunny days,RMSE cloudy days,MAE cloudy days,skill cloudy days
+persistence,3.677,2.058,-0.037,1.102,0.936,-2.814,5.14,3.235,-0.015
+smart persistence,3.545,1.564,0.0,0.289,0.204,0.0,5.066,2.989,0.0
+gradient boosting: weather + history,3.106,1.591,0.124,0.262,0.184,0.093,4.438,3.068,0.124
+neural net: weather + history,3.038,1.572,0.143,0.493,0.38,-0.704,4.32,2.823,0.147
+CNN: sky images only,2.918,1.58,0.177,0.549,0.436,-0.9,4.138,2.781,0.183
+CNN: sky images + weather + history,2.876,1.505,0.189,0.455,0.349,-0.573,4.09,2.717,0.193

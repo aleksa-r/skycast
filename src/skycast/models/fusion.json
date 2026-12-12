@@ -1,0 +1,56 @@
+{
+  "kind": "fusion",
+  "inputs": [
+    "images",
+    "tabular"
+  ],
+  "frame_lags_min": [
+    10,
+    5,
+    0
+  ],
+  "tabular_features": [
+    "k_lag10",
+    "k_lag5",
+    "k_lag0",
+    "k_trend",
+    "pv_now",
+    "pv_clear_now",
+    "pv_clear_target",
+    "cos_zenith",
+    "sin_azimuth",
+    "cos_azimuth",
+    "sin_doy",
+    "cos_doy",
+    "downward_shortwave_radiation_flux",
+    "total_cloud_cover_entire_atmosphere",
+    "precipitable_water_entire_atmosphere",
+    "relative_humidity_2m_above_ground",
+    "temperature_2m_above_ground",
+    "total_precipitation_surface",
+    "u_component_of_wind_10m_above_ground",
+    "v_component_of_wind_10m_above_ground",
+    "gfs_missing"
+  ],
+  "gfs_fill": {
+    "downward_shortwave_radiation_flux": 459.65775102568324,
+    "total_cloud_cover_entire_atmosphere": 23.535860238780998,
+    "precipitable_water_entire_atmosphere": 16.22362068852764,
+    "relative_humidity_2m_above_ground": 57.725410538780416,
+    "temperature_2m_above_ground": 19.076913496676426,
+    "total_precipitation_surface": 0.0785767577601655,
+    "u_component_of_wind_10m_above_ground": 1.9630797569974952,
+    "v_component_of_wind_10m_above_ground": -0.43930970438877165,
+    "gfs_age_h": 3.0699232864161554
+  },
+  "validation_rmse_kw": 1.5908896923065186,
+  "train_config": {
+    "epochs": 6,
+    "cases_per_epoch": 140000,
+    "batch": 256,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "width": 24,
+    "seed": 0
+  }
+}

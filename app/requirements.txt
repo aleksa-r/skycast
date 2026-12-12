@@ -1,0 +1,6 @@
+# Used by Streamlit Community Cloud (it reads the app folder first); keep in sync with ../requirements.txt
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+onnxruntime>=1.17
+streamlit>=1.40

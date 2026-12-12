@@ -1,0 +1,21 @@
+name: skycast
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - onnxruntime
+  - streamlit
+  - pytest
+  - ruff
+  # data download and training (CPU build):
+  - pyarrow
+  - pillow
+  - scikit-learn
+  - pytorch=*=cpu*
+  - onnx
+  - pip
+  - pip:
+      - -e .
