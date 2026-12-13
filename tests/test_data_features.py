@@ -30,6 +30,7 @@ def test_gfs_uses_only_past_runs():
     t = pd.DatetimeIndex(["2019-07-14 12:00"]).tz_localize("US/Pacific")
     g = gfs_at(ex.gfs, t, t + pd.Timedelta(minutes=15))
     assert g["gfs_age_h"].iloc[0] >= 0
+    assert g["total_cloud_cover_entire_atmosphere"].notna().all()  # datetime units must line up
     early = gfs_at(ex.gfs, t - pd.Timedelta(days=400), t)
     assert early.drop(columns="gfs_age_h").isna().all(axis=None)
 

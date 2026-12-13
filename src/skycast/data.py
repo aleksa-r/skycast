@@ -100,27 +100,29 @@ def gfs_at(gfs: pd.DataFrame, issue_times, target_times) -> pd.DataFrame:
     """GFS forecast for ``target_times`` from the latest run issued no later than ``issue_times``.
 
     Forecasts are linearly interpolated between the run's hourly steps. Using only runs that
-    existed at issue time keeps the evaluation honest (no peeking at later forecasts).
+    existed at issue time keeps the evaluation honest (no peeking at later forecasts). If that
+    run does not cover the target time (its first step is an hour after issue), the values are
+    missing, exactly as in training.
     """
     cols = [f"{v}_linear" for v in GFS_VARIABLES]
-    g = gfs[["creation_time", "forecast_time", *cols]].copy()
-    g["creation_time"] = pd.to_datetime(g["creation_time"], utc=True)
-    g["forecast_time"] = pd.to_datetime(g["forecast_time"], utc=True)
-    runs = np.sort(g["creation_time"].unique())
-    issue = pd.DatetimeIndex(issue_times).tz_convert("UTC").to_numpy()
-    target = pd.DatetimeIndex(target_times).tz_convert("UTC")
+
+    def ns(values) -> np.ndarray:  # nanoseconds since epoch, whatever the input's unit or pandas version
+        return pd.DatetimeIndex(pd.to_datetime(values, utc=True)).as_unit("ns").asi8
+
+    created, valid = ns(gfs["creation_time"]), ns(gfs["forecast_time"])
+    runs = np.unique(created)
+    issue, target = ns(issue_times), ns(target_times)
     run_idx = np.searchsorted(runs, issue, side="right") - 1
     out = np.full((len(issue), len(cols)), np.nan)
     for r in np.unique(run_idx[run_idx >= 0]):
         sel = run_idx == r
-        fc = g[g["creation_time"] == runs[r]].sort_values("forecast_time")
-        x = fc["forecast_time"].astype("int64").to_numpy()
-        tx = target[sel].asi8
+        in_run = created == runs[r]
+        order = np.argsort(valid[in_run])
+        x = valid[in_run][order]
         for j, c in enumerate(cols):
-            vals = np.interp(tx, x, fc[c].to_numpy(), left=np.nan, right=np.nan)
-            out[sel, j] = vals
+            out[sel, j] = np.interp(target[sel], x, gfs[c].to_numpy(float)[in_run][order], left=np.nan, right=np.nan)
     df = pd.DataFrame(out, columns=list(GFS_VARIABLES))
-    df["gfs_age_h"] = np.where(run_idx >= 0, (issue - runs[np.clip(run_idx, 0, None)]) / np.timedelta64(1, "h"), np.nan)
+    df["gfs_age_h"] = np.where(run_idx >= 0, (issue - runs[np.clip(run_idx, 0, None)]) / 3.6e12, np.nan)
     return df
 
 
