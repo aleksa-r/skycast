@@ -75,7 +75,6 @@ with tab_day:
             tooltip=[alt.Tooltip("clock:N", title="time"), "series:N", alt.Tooltip("kW:Q", format=".1f")],
         )
         .properties(height=420)
-        .interactive(bind_y=False)
     )
     st.altair_chart(chart, width="stretch")
     st.caption("Each forecast is drawn at the time it is *for*, i.e. issued 15 minutes earlier.")
