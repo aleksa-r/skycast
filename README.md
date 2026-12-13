@@ -3,6 +3,7 @@
 [![CI](https://github.com/aleksa-r/skycast/actions/workflows/ci.yml/badge.svg)](https://github.com/aleksa-r/skycast/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://skycast-solar.streamlit.app)
 
 **How much power will a solar array make in 15 minutes?** On a clear day, very little
 changes. When clouds drift over, output can halve within a minute, and grid operators,
@@ -12,6 +13,8 @@ with **NOAA's GFS weather forecast** and the last few minutes of power. It compa
 result with the standard baselines on held-out days. The networks ship as ONNX files
 (2.4 MB), so forecasting needs neither PyTorch nor a GPU. A web app lets anyone explore
 the forecasts.
+
+**▶ Try it online, no installation: [skycast-solar.streamlit.app](https://skycast-solar.streamlit.app)**
 
 ![Web app](docs/app_screenshot.png)
 
